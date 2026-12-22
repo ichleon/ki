@@ -99,6 +99,15 @@
       activePointer = null;
       group.classList.remove('dragging');
     });
+    group.addEventListener('click', event => {
+      event.stopPropagation();
+      selectNode(id);
+      // Preserve the quick input toggle while exposing the full node action widget.
+      if (data.isInput) {
+        data.inputOn = !data.inputOn;
+        propagate();
+      }
+    });
     group.addEventListener('dblclick', event => {
       event.stopPropagation();
       data.isInput = !data.isInput;
