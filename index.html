@@ -2,32 +2,53 @@
 <html lang="de">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Neuronales Netz (Punkte & Leitungen)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#071426" />
+  <title>KI – Neuronales Netz</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="toolbar">
-    <button id="addNodeBtn">Knoten hinzufügen</button>
-    <label><input type="radio" name="rule" value="OR" checked> OR (mind. 1)</label>
-    <label><input type="radio" name="rule" value="AND"> AND (alle)</label>
-    <label><input type="checkbox" id="connectMode"> Connect-Mode</label>
-    <button id="clearBtn">Alles löschen</button>
-    <button id="resetInputsBtn">Input-Flags zurücksetzen</button>
-    <div id="legend">
-      <strong>Legende:</strong>
-      <div><span class="dot red"></span> Aus</div>
-      <div><span class="dot blue"></span> Nicht alle Eingänge an (PARTIAL)</div>
-      <div><span class="dot green"></span> Aktiv (Signal weitergegeben)</div>
-      <div>Leitung: schwarz (inaktiv) / gelb (Signal von Quelle)</div>
-      <div><small>Interaktion: Ziehen = Knoten verschieben. Connect-Mode an → Ziehe von Knoten auf Ziel, um Leitung zu erstellen. Doppelklick Knoten = Input-Flag (kann per Klick an/aus geschaltet werden).</small></div>
+  <header id="toolbar" aria-label="Werkzeuge">
+    <div class="brand"><span class="brand-mark">KI</span><span><strong>Neuronales Netz</strong><small>NODE WORKSPACE</small></span></div>
+    <div class="toolbar-group">
+      <button id="addNodeBtn" class="button button-primary" type="button">＋ Knoten</button>
+      <div class="mode-switch" role="group" aria-label="Verknüpfungslogik">
+        <button class="mode-button active" type="button" data-rule="OR" aria-pressed="true">OR</button>
+        <button class="mode-button" type="button" data-rule="AND" aria-pressed="false">AND</button>
+      </div>
+      <button id="connectMode" class="button button-mode" type="button" aria-pressed="false">↗ Verbinden</button>
+      <span id="modeHint" class="mode-hint" aria-live="polite">Knoten antippen und ziehen zum Verschieben</span>
     </div>
-  </div>
+    <div class="toolbar-actions">
+      <button id="resetInputsBtn" class="button button-quiet" type="button">Inputs zurücksetzen</button>
+      <button id="clearBtn" class="button button-danger" type="button">Zurücksetzen</button>
+    </div>
+  </header>
 
-  <div id="canvasWrap">
-    <svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
-  </div>
+  <main id="workspace">
+    <div class="canvas-heading"><span>WORKSPACE</span><span id="nodeCount">3 KNOTEN · 2 VERBINDUNGEN</span></div>
+    <div id="canvasWrap">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interaktive Knotenfläche"></svg>
+      <aside id="nodeWidget" class="node-widget" aria-label="Knotenaktionen" hidden>
+        <div class="widget-heading"><div><small>SELECTED NODE</small><strong id="widgetNodeTitle">Knoten #1</strong></div><button id="closeWidgetBtn" class="icon-button" type="button" aria-label="Widget schließen">×</button></div>
+        <div id="widgetNodeStatus" class="widget-status">Inaktiv</div>
+        <div class="widget-actions">
+          <button id="toggleInputFlagBtn" class="button button-secondary" type="button">Als Input markieren</button>
+          <button id="toggleInputStateBtn" class="button button-secondary" type="button" hidden>Input aktivieren</button>
+          <button id="deleteNodeBtn" class="button button-danger" type="button">Knoten löschen</button>
+        </div>
+      </aside>
+      <div id="connectHint" class="connect-hint" hidden>Quellknoten gewählt – jetzt den Zielknoten antippen <button id="cancelConnectBtn" type="button">Abbrechen</button></div>
+    </div>
+  </main>
 
+  <footer id="legend">
+    <span><i class="dot red"></i> Aus</span>
+    <span><i class="dot blue"></i> Teilweise aktiv (AND)</span>
+    <span><i class="dot green"></i> Aktiv</span>
+    <span><i class="line-key"></i> Signalfluss</span>
+    <span class="legend-help">Doppeltippen: Input-Flag · Verbinden: Quelle, dann Ziel</span>
+  </footer>
   <script src="main.js"></script>
 </body>
 </html>
