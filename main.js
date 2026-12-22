@@ -74,7 +74,8 @@
         chooseConnectionSource(data.id);
         return;
       }
-      const startPoint = svgPoint(event);\n      activePointer = { pointerId: event.pointerId, nodeId: id, startX: event.clientX, startY: event.clientY, moved: false, offsetX: startPoint.x - data.x, offsetY: startPoint.y - data.y };
+      const startPoint = svgPoint(event);
+      activePointer = { pointerId: event.pointerId, nodeId: id, startX: event.clientX, startY: event.clientY, moved: false, offsetX: startPoint.x - data.x, offsetY: startPoint.y - data.y };
       group.classList.add('dragging');
       if (group.setPointerCapture && event.pointerId !== undefined) group.setPointerCapture(event.pointerId);
     });
